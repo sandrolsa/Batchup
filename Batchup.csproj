@@ -246,23 +246,33 @@
     <Content Include="Utils\Resources\img\pasta-titulo.png" />
   </ItemGroup>
   <ItemGroup>
-    <!-- Ferramentas usadas pelos .bat gerados: copiadas para bin\...\Resources -->
-    <None Include="Utils\Resources\tools\mysqldump.exe">
-      <Link>Resources\mysqldump.exe</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="Utils\Resources\tools\7z.exe">
-      <Link>Resources\7z.exe</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="Utils\Resources\tools\7z.dll">
-      <Link>Resources\7z.dll</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="Utils\Resources\tools\7zx.dll">
-      <Link>Resources\7zx.dll</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+    <!-- Ferramentas usadas pelos .bat gerados: embutidas no exe e extraídas na pasta BAT ao criar o backup -->
+    <EmbeddedResource Include="Utils\Resources\tools\mysqldump.exe">
+      <LogicalName>tools.mysqldump.exe</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Utils\Resources\tools\7z.exe">
+      <LogicalName>tools.7z.exe</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Utils\Resources\tools\7z.dll">
+      <LogicalName>tools.7z.dll</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Utils\Resources\tools\7zx.dll">
+      <LogicalName>tools.7zx.dll</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
+  <!-- Embute no exe todas as DLLs de terceiros (carregadas em Program.ResolverAssemblyEmbutido),
+       para distribuir só o Batchup.exe. Satélites de idioma (subpastas) ficam de fora. -->
+  <Target Name="EmbutirDllsReferenciadas" AfterTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <EmbeddedResource Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll' And '%(ReferenceCopyLocalPaths.DestinationSubDirectory)' == ''">
+        <LogicalName>lib.%(ReferenceCopyLocalPaths.Filename)%(ReferenceCopyLocalPaths.Extension)</LogicalName>
+      </EmbeddedResource>
+    </ItemGroup>
+  </Target>
+  <!-- Em Release, gera publish\Batchup.exe: o único arquivo a distribuir -->
+  <Target Name="PublicarExeUnico" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\publish" />
+    <Message Importance="high" Text="Executável único: $(MSBuildProjectDirectory)\publish\$(TargetFileName)" />
+  </Target>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
