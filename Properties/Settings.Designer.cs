@@ -34,13 +34,13 @@ namespace Batchup.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("FrmAgendar")]
-        public string teste {
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Database\\Backup\\On\\BAT\\")]
+        public string DiretorioBat {
             get {
-                return ((string)(this["teste"]));
+                return ((string)(this["DiretorioBat"]));
             }
             set {
-                this["teste"] = value;
+                this["DiretorioBat"] = value;
             }
         }
     }

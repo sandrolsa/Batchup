@@ -123,75 +123,71 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Core\Models\ArquivoInfoModel.cs" />
-    <Compile Include="Core\Models\ConfigBackupModel.cs" />
-    <Compile Include="Core\Models\ConfigConexaoModel.cs" />
-    <Compile Include="Core\Services\ArquivoService.cs" />
-    <Compile Include="Core\Services\BatService.cs" />
-    <Compile Include="Core\Services\BackupService.cs" />
-    <Compile Include="Core\Services\FileCopyService.cs" />
-    <Compile Include="Core\Services\IBackupService.cs" />
-    <Compile Include="Core\Services\FileService.cs" />
-    <Compile Include="Core\Services\ITestarConexaoService.cs" />
-    <Compile Include="Core\Services\ListarArquivosService.cs" />
-    <Compile Include="Core\Services\ServiceResult.cs" />
-    <Compile Include="Core\Services\TaskSchedulerService.cs" />
-    <Compile Include="Core\Services\TestarConexaoService.cs" />
-    <Compile Include="Presentation\IViews\IFrmAgendar.cs" />
-    <Compile Include="Presentation\Presenters\FrmAgendarPresenter.cs" />
+    <Compile Include="Models\ArquivoInfoModel.cs" />
+    <Compile Include="Models\ConfigBackupModel.cs" />
+    <Compile Include="Models\ConfigConexaoModel.cs" />
+    <Compile Include="Services\BatService.cs" />
+    <Compile Include="Services\BackupService.cs" />
+    <Compile Include="Services\FileCopyService.cs" />
+    <Compile Include="Services\IBackupService.cs" />
+    <Compile Include="Services\FileService.cs" />
+    <Compile Include="Services\ITestarConexaoService.cs" />
+    <Compile Include="Services\ServiceResult.cs" />
+    <Compile Include="Services\TaskSchedulerService.cs" />
+    <Compile Include="Services\TestarConexaoService.cs" />
+    <Compile Include="Interfaces\IFrmAgendar.cs" />
+    <Compile Include="Presenters\FrmAgendarPresenter.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="Utils\Helpers\AddArqLista.cs" />
     <Compile Include="Utils\Helpers\ArquivoIniUtil.cs" />
-    <Compile Include="Presentation\IViews\IFrmBackup.cs" />
-    <Compile Include="Presentation\Presenters\FrmBackupPresenter.cs" />
-    <Compile Include="Presentation\Presenters\FrmConexaoPresenter.cs" />
-    <Compile Include="Presentation\Presenters\FrmPrincipalPresenter.cs" />
-    <Compile Include="Presentation\Views\FrmAgendar.cs">
+    <Compile Include="Interfaces\IFrmBackup.cs" />
+    <Compile Include="Presenters\FrmBackupPresenter.cs" />
+    <Compile Include="Presenters\FrmConexaoPresenter.cs" />
+    <Compile Include="Presenters\FrmPrincipalPresenter.cs" />
+    <Compile Include="Forms\FrmAgendar.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentation\Views\FrmAgendar.Designer.cs">
+    <Compile Include="Forms\FrmAgendar.Designer.cs">
       <DependentUpon>FrmAgendar.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentation\Views\FrmBackup.cs">
+    <Compile Include="Forms\FrmBackup.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentation\Views\FrmBackup.Designer.cs">
+    <Compile Include="Forms\FrmBackup.Designer.cs">
       <DependentUpon>FrmBackup.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentation\Views\FrmConexao.cs">
+    <Compile Include="Forms\FrmConexao.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentation\Views\FrmConexao.Designer.cs">
+    <Compile Include="Forms\FrmConexao.Designer.cs">
       <DependentUpon>FrmConexao.cs</DependentUpon>
     </Compile>
-    <Compile Include="Presentation\Views\FrmPrincipal.cs">
+    <Compile Include="Forms\FrmPrincipal.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Presentation\Views\FrmPrincipal.Designer.cs">
+    <Compile Include="Forms\FrmPrincipal.Designer.cs">
       <DependentUpon>FrmPrincipal.cs</DependentUpon>
     </Compile>
     <Compile Include="Application\Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Presentation\IViews\IFrmConexao.cs" />
-    <Compile Include="Presentation\IViews\IFrmPrincipal.cs" />
+    <Compile Include="Interfaces\IFrmConexao.cs" />
+    <Compile Include="Interfaces\IFrmPrincipal.cs" />
     <Compile Include="Utils\Helpers\BatchFileGenerator.cs" />
     <Compile Include="Utils\Helpers\FolderBrowserDialogHelper.cs" />
-    <Compile Include="Utils\Helpers\ListViewAgendadosHelper.cs" />
     <Compile Include="Utils\Helpers\ListViewHelper.cs" />
-    <EmbeddedResource Include="Presentation\Views\FrmAgendar.resx">
+    <EmbeddedResource Include="Forms\FrmAgendar.resx">
       <DependentUpon>FrmAgendar.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Presentation\Views\FrmBackup.resx">
+    <EmbeddedResource Include="Forms\FrmBackup.resx">
       <DependentUpon>FrmBackup.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Presentation\Views\FrmConexao.resx">
+    <EmbeddedResource Include="Forms\FrmConexao.resx">
       <DependentUpon>FrmConexao.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Presentation\Views\FrmPrincipal.resx">
+    <EmbeddedResource Include="Forms\FrmPrincipal.resx">
       <DependentUpon>FrmPrincipal.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -250,7 +246,23 @@
     <Content Include="Utils\Resources\img\pasta-titulo.png" />
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadata Include="Connected Services\" />
+    <!-- Ferramentas usadas pelos .bat gerados: copiadas para bin\...\Resources -->
+    <None Include="Utils\Resources\tools\mysqldump.exe">
+      <Link>Resources\mysqldump.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Utils\Resources\tools\7z.exe">
+      <Link>Resources\7z.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Utils\Resources\tools\7z.dll">
+      <Link>Resources\7z.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Utils\Resources\tools\7zx.dll">
+      <Link>Resources\7zx.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
